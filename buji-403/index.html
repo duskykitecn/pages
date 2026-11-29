@@ -18,7 +18,7 @@
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/jsm/"}}</script>
 </head>
 <body>
-<div id="bar"><h1>布吉 403 · 新家</h1><div><button id="walls" type="button">显示整面墙</button> <button id="reset" type="button">回到全景</button></div></div>
+<div id="bar"><h1>布吉 403 · 新家</h1><div><button id="walls" type="button">剖开墙体</button> <button id="reset" type="button">回到全景</button></div></div>
 <div id="load"><div>正在加载模型 <span id="pct">0%</span></div><div class="track"><div class="fill" id="fill"></div></div></div>
 <div id="hint">单指拖动转向 · 双指捏合缩放、拖动平移</div>
 <script type="module">
@@ -34,7 +34,7 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
 renderer.localClippingEnabled = true;
 // 剖切：墙和墙上的东西（arch 组）只画到 CUT 高度，俯视时近处的墙不挡家具
-const CUT = 1.1, cutPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), CUT);
+const CUT = 1.1, cutPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 100);   // 默认显示整面墙（11-29 用户），按钮切到剖开
 document.body.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
@@ -56,7 +56,7 @@ function frameAll() {
   const box = new THREE.Box3().setFromObject(home), c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3());
   const r = Math.max(s.x, s.z) * 0.5, fit = r / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * (camera.aspect < 1 ? 1.35 / camera.aspect : 1.05);
   controls.target.set(c.x, 0.3, c.z);
-  camera.position.set(c.x, fit * 0.95, c.z + fit * 0.6);
+  camera.position.set(c.x, fit * 1.12, c.z + fit * 0.42);   // 默认整面墙，视角放陡一些，近处的墙少挡家具
   controls.minDistance = 0.8; controls.maxDistance = fit * 2.5;
   controls.update();
 }
